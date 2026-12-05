@@ -1,0 +1,49 @@
+repos:
+  # Common hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      # Python formatting & type checking
+      - id: ruff-check
+        name: ruff check
+        description: "Run 'ruff check' for extremely fast Python linting"
+        entry: uv --project squawktuah-sw run ruff check --force-exclude --fix
+        language: python
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+        files: '.*\.py'
+
+      - id: ruff-format
+        name: ruff format
+        description: "Run 'ruff format' for extremely fast Python formatting"
+        entry: uv --project squawktuah-sw run ruff format --force-exclude
+        language: python
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+        files: '.*\.py'
+
+      - id: pyright
+        name: pyright
+        description: "Run pyright for typechecking"
+        entry: uv --project squawktuah-sw run basedpyright
+        language: python
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+        pass_filenames: false
+        files: '.*\.py'
+
+      - id: pytest
+        name: pytest
+        description: "Run pytest for typechecking"
+        entry: uv --project squawktuah-sw run pytest
+        language: python
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+        pass_filenames: false
+        files: '.*\.py'
