@@ -2,26 +2,30 @@ import asyncio
 from pathlib import Path
 from shutil import which
 
-from squawktuah_sw.config import AudioChannel, AudioDestination
+from squawktuah_sw.allocator import AudioChannel
+from squawktuah_sw.config import AudioDestination
 
 
-async def play_audio(destinations: list[AudioDestination], filename: Path):
+async def play_audio(
+    destinations: list[AudioDestination], channel: AudioChannel, filename: Path
+):
     sox_path = which("sox_ng")
     assert sox_path is not None
 
-    processes = []
-    async with asyncio.TaskGroup() as tg:
+    try:
         for dest in destinations:
-            cmd = [str(filename), "-t", "pulseaudio", dest.sink, "remix"]
-            match dest.channel:
-                case AudioChannel.left:
-                    cmd += ["1,2", "0"]
-                case AudioChannel.right:
-                    cmd += ["0", "1,2"]
+            dest.set_from_channel(channel)
 
-            process = await asyncio.create_subprocess_exec(sox_path, *cmd)
-            processes.append(process)  # pyright: ignore[reportUnknownMemberType]
-            tg.create_task(process.wait())  # pyright: ignore[reportUnusedCallResult]
+        cmd = [str(filename), "-d", "remix"]
+        match channel:
+            case AudioChannel.left:
+                cmd += ["1,2", "0"]
+            case AudioChannel.right:
+                cmd += ["0", "1,2"]
 
-    for process in processes:  # pyright: ignore[reportUnknownVariableType]
-        assert process.result().returncode == 0  # pyright: ignore[reportUnknownMemberType]
+        process = await asyncio.create_subprocess_exec(sox_path, *cmd)
+        _ = await process.wait()
+        assert process.returncode == 0  # pyright: ignore[reportUnknownMemberType]
+    finally:
+        for dest in destinations:
+            dest.set_muted()

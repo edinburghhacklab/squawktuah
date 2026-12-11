@@ -1,16 +1,11 @@
 import pytest
 
 from squawktuah_sw.allocator import DestinationAllocator
-from squawktuah_sw.config import AudioChannel, AudioDestination
+from squawktuah_sw.config import AudioDestination
 
 
 def allocator_for_test(n: int):
-    return DestinationAllocator(
-        [
-            AudioDestination(name=str(i), sink=str(i), channel=AudioChannel.left)
-            for i in range(n)
-        ]
-    )
+    return DestinationAllocator({str(i): AudioDestination() for i in range(n)})
 
 
 @pytest.mark.asyncio

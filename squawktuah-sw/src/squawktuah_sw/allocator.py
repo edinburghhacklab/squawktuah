@@ -4,7 +4,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from squawktuah_sw.config import AudioDestination
+from squawktuah_sw.config import AudioChannel, AudioDestination
 
 
 class DestinationSlot(BaseModel):
@@ -70,3 +70,21 @@ class DestinationAllocator:
                 return False
 
         return True
+
+
+class ChannelAllocator:
+    left: Lock
+    right: Lock
+
+    def __init__(self):
+        self.left = Lock()
+        self.right = Lock()
+
+    def reserve(self) -> tuple[AudioChannel, Lock]:
+        if self.left.locked():
+            return (AudioChannel.right, self.right)
+        else:
+            return (AudioChannel.left, self.left)
+
+    def any_available(self) -> bool:
+        return not (self.left.locked() and self.right.locked())
