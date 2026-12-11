@@ -17,10 +17,13 @@
       "left_pin": {"pin": "2", "active_high": false}
     },
   },
-  "source_descriptions": {
+  "sources": {
     "file": {
       "type": "file",
-      "extra_args": {"base_path": "./test-data"}
+      "base_path": "./test-data"
+    },
+    "speak": {
+      "type": "tts"
     }
   }
 }

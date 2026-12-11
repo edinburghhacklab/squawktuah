@@ -25,9 +25,9 @@ async def play_audio(
         cmd = [str(filename), "-d", "remix"]
         match channel:
             case AudioChannel.left:
-                cmd += ["1,2", "0"]
+                cmd += ["1-", "0"]
             case AudioChannel.right:
-                cmd += ["0", "1,2"]
+                cmd += ["0", "1-"]
 
         process = await asyncio.create_subprocess_exec(sox_path, *cmd)
         _ = await process.wait()

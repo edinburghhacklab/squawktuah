@@ -1,8 +1,10 @@
 from abc import ABC, abstractmethod
 from pathlib import Path
 
+from pydantic import BaseModel
 
-class Source(ABC):
+
+class Source(BaseModel, ABC):  # pyright: ignore[reportUnsafeMultipleInheritance]
     @abstractmethod
     async def write_to_file(self, payload: str) -> Path:
         pass

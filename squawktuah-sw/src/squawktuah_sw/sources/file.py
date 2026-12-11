@@ -1,14 +1,13 @@
 from pathlib import Path
-from typing import override
+from typing import Literal, override
 
 from squawktuah_sw.sources import Source
 
 
 class FileSource(Source):
-    base_path: Path
+    type: Literal["file"]
 
-    def __init__(self, base_path: Path):
-        self.base_path = base_path.resolve().absolute()
+    base_path: Path
 
     @override
     async def write_to_file(self, payload: str) -> Path:
