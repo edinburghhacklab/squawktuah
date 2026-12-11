@@ -1,3 +1,4 @@
+import logging
 from asyncio import Lock
 from types import TracebackType
 from typing import Self
@@ -5,6 +6,8 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field
 
 from squawktuah_sw.config import AudioChannel, AudioDestination
+
+logger = logging.getLogger(__name__)
 
 
 class DestinationSlot(BaseModel):
@@ -21,7 +24,9 @@ class MultiLockHandle(BaseModel):
     locks: list[Lock]
 
     async def __aenter__(self) -> Self:
-        for lock in self.locks:
+        logger.debug(f"attempting to hold {len(self.locks)} locks")
+        for i, lock in enumerate(self.locks):
+            logger.debug(f"enter lock {i}...")
             await lock.__aenter__()
         return self
 
@@ -47,6 +52,7 @@ class DestinationAllocator:
         }
 
     def reserve_all(self, names: list[str]) -> MultiLockHandle:
+        logger.debug(f"request to reserve: {names}")
         slots: list[DestinationSlot] = []
         for name in names:
             slot = self.destinations.get(name, None)

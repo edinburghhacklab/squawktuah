@@ -1,9 +1,12 @@
 import asyncio
+import logging
 from pathlib import Path
 from shutil import which
 
 from squawktuah_sw.allocator import AudioChannel
 from squawktuah_sw.config import AudioDestination
+
+logger = logging.getLogger(__name__)
 
 
 async def play_audio(
@@ -12,6 +15,9 @@ async def play_audio(
     sox_path = which("sox_ng")
     assert sox_path is not None
 
+    logger.info(
+        f"playing {filename} to {channel} channel. destinations: {destinations}"
+    )
     try:
         for dest in destinations:
             dest.set_from_channel(channel)

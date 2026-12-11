@@ -79,14 +79,17 @@ class AudioDestination(BaseModel):
     def set_from_channel(self, channel: AudioChannel):
         match channel:
             case AudioChannel.left:
+                logger.debug("setting to left channel and unmuting")
                 self.left.on()
                 self.right.off()
             case AudioChannel.right:
+                logger.debug("setting to right channel and unmuting")
                 self.right.on()
                 self.left.off()
         self.mute.off()
 
     def set_muted(self):
+        logger.debug("muting.")
         self.mute.on()
         self.left.off()
         self.right.off()
