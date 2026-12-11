@@ -4,8 +4,7 @@ from pathlib import Path
 from tempfile import mkstemp
 from typing import Literal, override
 
-import soundfile as sf
-from kitten_tts_cpp import KittenTTS
+from kittenml import KittenTTS
 from pydantic import ConfigDict, Field, computed_field
 
 from squawktuah_sw.sources import Source
@@ -16,7 +15,7 @@ class TTSSource(Source):
 
     type: Literal["tts"]
 
-    model: str = Field(default="KittenML/kitten-tts-mini-0.8")
+    model: str = Field(default="KittenML/kitten-tts-2-nano")
 
     @override
     async def write_to_file(self, payload: str) -> Path:

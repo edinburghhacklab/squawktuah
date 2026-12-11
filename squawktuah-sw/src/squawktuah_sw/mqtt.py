@@ -1,7 +1,6 @@
 import asyncio
 import logging
 import traceback
-from enum import Enum
 
 import aiomqtt
 
@@ -57,7 +56,9 @@ class AppState:
                 await client.publish("sound/debug/exception", str(e))
 
     async def main(self):
+        logger.info("connecting...")
         async with aiomqtt.Client("mqtt.hacklab") as client:
+            logger.info("connected")
             topics = [
                 f"sound/{dest}/{source}"
                 for dest in self.config.destinations
@@ -71,8 +72,10 @@ class AppState:
             for topic in topics:
                 _ = await client.subscribe(topic)
             async with asyncio.TaskGroup() as tg:
+                logger.info("starting workers...")
                 for _ in range(WORKERS):
                     _ = tg.create_task(self.process_message(client))
+            logger.info("workers finished, disconnecting.")
 
 
 def main():

@@ -1,13 +1,15 @@
 from pathlib import Path
 from typing import Literal, override
 
+from pydantic import DirectoryPath
+
 from squawktuah_sw.sources import Source
 
 
 class FileSource(Source):
     type: Literal["file"]
 
-    base_path: Path
+    base_path: DirectoryPath
 
     @override
     async def write_to_file(self, payload: str) -> Path:
