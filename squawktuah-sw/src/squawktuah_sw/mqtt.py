@@ -32,9 +32,12 @@ class AppState:
             try:
                 components = message.topic.value.split("/")
                 assert components[0] == "sound"
-                assert len(components) == 3
-
-                _, destinations, source = components
+                assert len(components) in [2, 3]
+                if len(components) == 3:
+                    _, destinations, source = components
+                else:
+                    _, destinations = components
+                    source = "root"
                 payload = message.payload.decode("utf-8")
 
                 path = await self.config.sources[source].write_to_file(payload)
@@ -57,10 +60,14 @@ class AppState:
 
     async def main(self):
         logger.info("connecting...")
+
+        for dest in self.config.destinations.values():
+            dest.set_muted()
+
         async with aiomqtt.Client("mqtt.hacklab") as client:
             logger.info("connected")
             topics = [
-                f"sound/{dest}/{source}"
+                f"sound/{dest}/{source}" if source != "root" else f"sound/{dest}"
                 for dest in self.config.destinations
                 for source in self.config.sources
             ]

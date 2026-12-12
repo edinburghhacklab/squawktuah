@@ -1,29 +1,30 @@
 {
   "destinations": {
-    "g1": {
-      "mute_pin": {"pin": "GPIO7", "active_high": false},
+    "g11": {
+      "mute_pin": {"pin": "GPIO7", "active_high": true},
       "left_pin": {"pin": "GPIO1", "active_high": true}
     },
-    "g2": {
-      "mute_pin": {"pin": "GPIO6", "active_high": false},
+    "g8": {
+      "mute_pin": {"pin": "GPIO6", "active_high": true},
       "left_pin": {"pin": "GPIO5", "active_high": true}
     },
-    "g8": {
-      "mute_pin": {"pin": "GPIO0", "active_high": false},
+    "g2": {
+      "mute_pin": {"pin": "GPIO0", "active_high": true},
       "left_pin": {"pin": "GPIO4", "active_high": true}
     },
-    "g14": {
-      "mute_pin": {"pin": "GPIO3", "active_high": false},
+    "g1": {
+      "mute_pin": {"pin": "GPIO3", "active_high": true},
       "left_pin": {"pin": "GPIO2", "active_high": true}
     }
   },
   "sources": {
-    "file": {
+    "play": {
       "type": "file",
       "base_path": "/home/hacklab/sounds"
     },
     "speak": {
-      "type": "tts"
+      "type": "tts",
+      "voice": "Danny"
     }
   }
 }

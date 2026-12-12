@@ -39,16 +39,14 @@ class OnOffDevice:
         self.output = output_device
 
     def on(self):
+        logger.debug("output toggled on")
         if self.output is not None:
             self.output.on()
-        else:
-            logger.debug("mock output toggled on")
 
     def off(self):
+        logger.debug("output toggled off")
         if self.output is not None:
             self.output.off()
-        else:
-            logger.debug("mock output toggled off")
 
 
 class AudioDestination(BaseModel):

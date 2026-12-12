@@ -16,6 +16,7 @@ class TTSSource(Source):
     type: Literal["tts"]
 
     model: str = Field(default="KittenML/kitten-tts-2-nano")
+    voice: str
 
     @override
     async def write_to_file(self, payload: str) -> Path:
@@ -23,7 +24,7 @@ class TTSSource(Source):
         _ = self.tts.generate_to_file(
             payload,
             out_file,
-            voice="Bruno",  # TODO: customisation
+            voice=self.voice,
         )
         os.close(file_handle)
         return Path(out_file)
