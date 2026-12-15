@@ -44,7 +44,11 @@ class AppState:
 
                 try:
                     channel, lock = self.channel_alloc.reserve()
-                    dest_names = destinations.split(",")
+                    dest_names = (
+                        list(self.config.destinations.keys())
+                        if destinations == "all"
+                        else destinations.split(",")
+                    )
                     dests = [self.config.destinations[name] for name in dest_names]
                     async with lock, self.dest_alloc.reserve_all(dest_names):
                         await play_audio(dests, channel, path)
@@ -68,7 +72,7 @@ class AppState:
             logger.info("connected")
             topics = [
                 f"sound/{dest}/{source}" if source != "root" else f"sound/{dest}"
-                for dest in self.config.destinations
+                for dest in (list(self.config.destinations.keys()) + ["all"])
                 for source in self.config.sources
             ]
             logger.info(f"subscribing to topics: {topics}")
