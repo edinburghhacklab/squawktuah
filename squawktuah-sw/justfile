@@ -1,0 +1,8 @@
+upload:
+    rsync -ravP --del --exclude-from=.sync-exclude  --exclude-from=.gitignore ./ hacklab@squawktuah.hacklab:squawktuah-sw/
+
+logs:
+    ssh hacklab@squawktuah.hacklab journalctl -f --user-unit squawk
+
+deploy: upload
+    ssh hacklab@squawktuah.hacklab -- systemctl --user restart squawk
