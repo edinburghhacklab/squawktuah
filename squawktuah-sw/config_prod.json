@@ -22,6 +22,10 @@
       "type": "file",
       "base_path": "/home/hacklab/sounds"
     },
+    "playlist": {
+      "type": "file",
+      "base_path": "/home/hacklab/sounds"
+    },
     "speak": {
       "type": "tts",
       "voice": "/home/hacklab/voices/en_US-lessac-medium.onnx"

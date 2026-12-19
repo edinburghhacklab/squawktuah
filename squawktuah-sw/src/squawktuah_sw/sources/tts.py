@@ -19,16 +19,17 @@ class TTSSource(Source):
     voice: FilePath
 
     @override
-    async def write_to_file(self, payload: str) -> Path:
+    async def write_to_file(self, payload: str) -> list[Path]:
         file_handle, out_file = mkstemp(suffix=".wav")
         with wave.open(str(out_file), "wb") as wav_file:
             _ = self.tts.synthesize_wav(payload, wav_file)
         os.close(file_handle)
-        return Path(out_file)
+        return [Path(out_file)]
 
     @override
-    async def done_with_playing(self, path: Path):
-        path.unlink(missing_ok=True)
+    async def done_with_playing(self, paths: list[Path]):
+        for path in paths:
+            path.unlink(missing_ok=True)
 
     @computed_field
     @cached_property
