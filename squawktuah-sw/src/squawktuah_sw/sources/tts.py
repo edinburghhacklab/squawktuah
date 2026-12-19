@@ -1,11 +1,13 @@
 import os
+import wave
 from functools import cached_property
 from pathlib import Path
 from tempfile import mkstemp
 from typing import Literal, override
 
-from kittenml import KittenTTS
+from piper_tts import PiperVoice
 from pydantic import ConfigDict, Field, computed_field
+from pydantic.types import FilePath
 
 from squawktuah_sw.sources import Source
 
@@ -14,18 +16,13 @@ class TTSSource(Source):
     model_config = ConfigDict(arbitrary_types_allowed=True)  # pyright: ignore[reportUnannotatedClassAttribute]
 
     type: Literal["tts"]
-
-    model: str = Field(default="KittenML/kitten-tts-2-nano")
-    voice: str
+    voice: FilePath
 
     @override
     async def write_to_file(self, payload: str) -> Path:
         file_handle, out_file = mkstemp(suffix=".wav")
-        _ = self.tts.generate_to_file(
-            payload,
-            out_file,
-            voice=self.voice,
-        )
+        with wave.open(str(out_file), "wb") as wav_file:
+            _ = self.tts.synthesize_wav(payload, wav_file)
         os.close(file_handle)
         return Path(out_file)
 
@@ -35,5 +32,5 @@ class TTSSource(Source):
 
     @computed_field
     @cached_property
-    def tts(self) -> KittenTTS:
-        return KittenTTS(self.model)
+    def tts(self) -> PiperVoice:
+        return PiperVoice.load(self.voice)

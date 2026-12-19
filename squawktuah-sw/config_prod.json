@@ -24,7 +24,7 @@
     },
     "speak": {
       "type": "tts",
-      "voice": "Danny"
+      "voice": "/home/hacklab/voices/en_US-lessac-medium.onnx"
     }
   }
 }
